@@ -1,0 +1,120 @@
+{
+  // Enquiries are sent to Formspree, which emails them to hello@yulr.uk.
+  // The form ID is set on the form's data-formspree-id attribute. Until it is a
+  // real ID, or when the page is opened anywhere other than yulr.uk (a local or
+  // Claude preview), the form validates and shows a preview confirmation but
+  // sends nothing.
+  const formEl = document.getElementById("enquiry");
+  const FS_ID = formEl ? formEl.dataset.formspreeId || "" : "";
+  const LIVE = /(^|\.)yulr\.uk$|\.github\.io$/i.test(location.hostname);
+  const FORM_ENDPOINT = LIVE && FS_ID && FS_ID !== "YOUR_FORM_ID" ? "https://formspree.io/f/" + FS_ID : "";
+
+  // Mobile menu
+  const nav = document.getElementById("nav");
+  const openBtn = document.getElementById("menu-open");
+  const closeBtn = document.getElementById("menu-close");
+  const setMenu = (open) => {
+    if (!nav) return;
+    nav.classList.toggle("open", open);
+    openBtn && openBtn.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open && closeBtn) closeBtn.focus();
+    if (!open && openBtn) openBtn.focus();
+  };
+  openBtn && openBtn.addEventListener("click", () => setMenu(true));
+  closeBtn && closeBtn.addEventListener("click", () => setMenu(false));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav && nav.classList.contains("open")) setMenu(false); });
+
+  // Footer year
+  const yr = document.getElementById("year");
+  if (yr) yr.textContent = String(new Date().getFullYear());
+
+  // Enquiry form
+  const form = document.getElementById("enquiry");
+  if (form) {
+    const box = document.getElementById("form-box");
+    const checks = [
+      { id: "f-name", test: (v) => v.trim().length > 0 },
+      { id: "f-business", test: (v) => v.trim().length > 0 },
+      { id: "f-email", test: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) },
+      { id: "f-details", test: (v) => v.trim().length > 0 },
+    ];
+    const fieldOf = (el) => el.closest(".field, fieldset");
+    const validateOne = (c) => {
+      const el = document.getElementById(c.id);
+      const ok = c.test(el.value);
+      fieldOf(el).classList.toggle("invalid", !ok);
+      el.setAttribute("aria-invalid", String(!ok));
+      return ok;
+    };
+    const services = () => [...form.querySelectorAll('input[name="service"]:checked')].map((i) => i.value);
+    const validateServices = () => {
+      const fs = document.getElementById("f-services");
+      const ok = services().length > 0;
+      fs.classList.toggle("invalid", !ok);
+      return ok;
+    };
+    checks.forEach((c) => {
+      const el = document.getElementById(c.id);
+      el.addEventListener("blur", () => { if (el.value) validateOne(c); });
+      el.addEventListener("input", () => { if (fieldOf(el).classList.contains("invalid")) validateOne(c); });
+    });
+    form.querySelectorAll('input[name="service"]').forEach((i) => i.addEventListener("change", () => {
+      if (document.getElementById("f-services").classList.contains("invalid")) validateServices();
+    }));
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const results = checks.map(validateOne);
+      const svcOk = validateServices();
+      if (results.includes(false) || !svcOk) {
+        const first = form.querySelector(".invalid input, .invalid textarea");
+        first && first.focus();
+        return;
+      }
+      if (form.querySelector('[name="_gotcha"]').value) return; // honeypot: likely spam
+
+      const btn = form.querySelector('button[type="submit"]');
+      const status = document.getElementById("form-status");
+      const payload = {
+        name: document.getElementById("f-name").value.trim(),
+        business: document.getElementById("f-business").value.trim(),
+        email: document.getElementById("f-email").value.trim(),
+        services: services(),
+        details: document.getElementById("f-details").value.trim(),
+      };
+
+      if (!FORM_ENDPOINT) {
+        document.getElementById("preview-note").hidden = false;
+        box.classList.add("sent");
+        document.getElementById("done-title").focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Sending…";
+      status.textContent = "";
+      try {
+        const body = new FormData();
+        body.append("_subject", "New enquiry from yulr.uk");
+        body.append("name", payload.name);
+        body.append("business", payload.business);
+        body.append("email", payload.email);
+        body.append("services", payload.services.join(", "));
+        body.append("details", payload.details);
+        const res = await fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body,
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        box.classList.add("sent");
+        document.getElementById("done-title").focus();
+      } catch (err) {
+        status.textContent = "Sorry, your enquiry couldn't be sent. Please try again, or email us directly.";
+        btn.disabled = false;
+        btn.textContent = "Send enquiry";
+      }
+    });
+  }
+}
