@@ -245,7 +245,8 @@ fieldset.field{border:0;margin:0 0 24px;padding:0}
 .work-intro{margin-bottom:clamp(32px,4vw,48px)}
 .work-sub+.work-grid{margin-top:clamp(24px,3vw,40px)}
 .work-item video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:var(--ink);border:1px solid var(--stone)}
-.work-grid.videos{max-width:880px}
+.work-grid.videos{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.work-grid.videos{grid-template-columns:1fr}}
 /* theme toggle */
 .theme-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:none;border:1px solid var(--stone);border-radius:2px;color:var(--ink);cursor:pointer}
 .theme-btn:hover{border-color:var(--ink)}
