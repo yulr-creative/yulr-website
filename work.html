@@ -12,7 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo/YULR-compact-mark.svg">
 <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=202612202214">
+<link rel="stylesheet" href="css/site.css?v=202612202216">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
 </head>
 <body>
@@ -46,11 +46,32 @@
 <section class="band rule" style="padding-top:clamp(40px,5vw,72px)">
   <div class="wrap">
     <div class="grid" style="align-items:center">
-      <div class="c-1-5"><picture><source srcset="assets/img/demo/phone-mockup.webp" type="image/webp"><img class="phone" src="assets/img/demo/phone-mockup.png" alt="Phone showing a demo social media post for an example kitchen fitter, with photo, caption and hashtags" width="600" height="1226" loading="lazy" decoding="async"></picture></div>
+      <div class="c-1-5">
+        <div class="phone-ui" role="region" aria-label="Demo social media post. Swipe or use the arrows to see all four slides.">
+          <div class="pu-status" aria-hidden="true"><span>9:41</span><i></i></div>
+          <div class="pu-head"><span class="pu-avatar" aria-hidden="true">EK</span><span><b>examplekitchens</b><small>Bury, Greater Manchester</small></span><span class="pu-more" aria-hidden="true">&middot;&middot;&middot;</span></div>
+          <div class="pu-media">
+            <ul class="pu-track" id="pu-track" tabindex="0" aria-label="Carousel, 4 slides"><li><picture><source srcset="assets/img/demo/carousel-1.webp" type="image/webp"><img src="assets/img/demo/carousel-1.jpg" alt="Slide 1 of 4: kitchen photo with the headline Clean lines, nothing fussy" width="1080" height="1350" draggable="false"></picture></li><li><picture><source srcset="assets/img/demo/carousel-2.webp" type="image/webp"><img src="assets/img/demo/carousel-2.jpg" alt="Slide 2 of 4: glass-fronted wall units with LED strip lighting" width="1080" height="1350" draggable="false" loading="lazy"></picture></li><li><picture><source srcset="assets/img/demo/carousel-3.webp" type="image/webp"><img src="assets/img/demo/carousel-3.jpg" alt="Slide 3 of 4: flush induction hob over handleless drawers" width="1080" height="1350" draggable="false" loading="lazy"></picture></li><li><picture><source srcset="assets/img/demo/carousel-4.webp" type="image/webp"><img src="assets/img/demo/carousel-4.jpg" alt="Slide 4 of 4: closing slide inviting homeowners to message for a free quote" width="1080" height="1350" draggable="false" loading="lazy"></picture></li></ul>
+            <button class="pu-arrow prev" type="button" aria-label="Previous slide" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="pu-arrow next" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <div class="pu-actions" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.3-6.5A8 8 0 0 1 20 12Zm0 0v8l-3-2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M4 4l17 8-17 8 3-8-3-8Zm3 8h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            <span class="pu-dots" id="pu-dots"><i class="on"></i><i></i><i></i><i></i></span>
+            <svg class="pu-save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5V3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </div>
+          <p class="pu-cap"><b>examplekitchens</b> Just finished this one in Bury. Glass-fronted wall units with LED strip lighting underneath, handleless drawers and a flush induction hob. Clean lines, nothing fussy. Swipe for the details.</p>
+          <p class="pu-tags">#kitchenfitter #kitchenrenovation #handlelesskitchen #manchester</p>
+          <p class="pu-time">2 hours ago</p>
+        </div>
+        <p class="pu-hint">Swipe the post, or use the arrows.</p>
+      </div>
       <div class="c-7-12">
         <p class="label">Demo post</p>
         <h2 style="margin-bottom:20px">How it looks in the feed.</h2>
-        <p class="lede">A full post for an example kitchen fitter: a four-slide carousel, a caption written in the business's own voice, and hashtags and a location tag to help local homeowners find it.</p>
+        <p class="lede">A full post for an example kitchen fitter (try swiping it): a four-slide carousel, a caption written in the business's own voice, and hashtags and a location tag to help local homeowners find it.</p>
         <p>Your customers see a finished, consistent post. You just send the photos and a few notes about the job.</p>
         <p style="font-size:15px">Example Kitchens Ltd is a fictional business. Photos: artbovich on Pexels.</p>
       </div>
@@ -141,6 +162,6 @@
     <div class="foot-base"><span>&copy; <span id="year">2026</span> YULR Creative. YULR Creative is the trading name of James Barnes, sole trader.</span><span>YULR.uk</span></div>
   </div>
 </footer>
-<script src="js/site.js?v=202612202214"></script>
+<script src="js/site.js?v=202612202216"></script>
 </body>
 </html>

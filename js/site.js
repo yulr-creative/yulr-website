@@ -43,6 +43,53 @@
     syncThemeBtn();
   });
 
+  // Demo post carousel: swipe, arrows and dots
+  const track = document.getElementById("pu-track");
+  if (track) {
+    const media = track.parentElement;
+    const prev = media.querySelector(".prev");
+    const next = media.querySelector(".next");
+    const dots = [...document.querySelectorAll("#pu-dots i")];
+    const count = track.children.length;
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    const update = () => {
+      const i = current();
+      dots.forEach((d, k) => d.classList.toggle("on", k === i));
+      prev.hidden = i <= 0;
+      next.hidden = i >= count - 1;
+    };
+    const go = (i) => track.scrollTo({ left: i * track.clientWidth });
+    prev.addEventListener("click", () => go(current() - 1));
+    next.addEventListener("click", () => go(current() + 1));
+    track.addEventListener("scroll", () => window.requestAnimationFrame(update), { passive: true });
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(current() + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(current() - 1); }
+    });
+    // drag with a mouse on desktop
+    let startX = null, startLeft = 0;
+    track.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return;
+      startX = e.clientX; startLeft = track.scrollLeft;
+      track.style.scrollSnapType = "none"; track.style.scrollBehavior = "auto";
+      track.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener("pointermove", (e) => {
+      if (startX !== null) track.scrollLeft = startLeft - (e.clientX - startX);
+    });
+    const endDrag = (e) => {
+      if (startX === null) return;
+      const moved = e.clientX - startX;
+      startX = null;
+      track.style.scrollSnapType = ""; track.style.scrollBehavior = "";
+      const base = Math.round(startLeft / track.clientWidth);
+      go(Math.abs(moved) > 40 ? base + (moved < 0 ? 1 : -1) : base);
+    };
+    track.addEventListener("pointerup", endDrag);
+    track.addEventListener("pointercancel", endDrag);
+    update();
+  }
+
   // Footer year
   const yr = document.getElementById("year");
   if (yr) yr.textContent = String(new Date().getFullYear());
