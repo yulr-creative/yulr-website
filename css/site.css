@@ -16,7 +16,7 @@
 :root[data-theme=dark] .on-ink{--ink:#0A0A0A;--porc:#EDEBE6;border-block:1px solid #2A2A2A}
 :root[data-theme=dark] .on-ink .letter{--ink:#EDEBE6;--porc:#121212;--white:#1B1B1A}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:100px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--porc);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,svg{max-width:100%}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
@@ -58,7 +58,7 @@ p{margin:0 0 1em;max-width:66ch}
 .actions{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:32px}
 
 /* header */
-.site-head{border-bottom:1px solid var(--stone)}
+.site-head{position:sticky;top:0;z-index:30;background:var(--porc);border-bottom:1px solid var(--stone)}
 .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:14px}
 .brand{display:block;line-height:0}
 .brand svg{width:200px;height:auto;display:block}
