@@ -13,6 +13,7 @@
 <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -20,13 +21,14 @@
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="YULR Creative, home"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="hd-title hd-desc">
 <title id="hd-title">YULR Creative wordmark</title><desc id="hd-desc">YULR set in an editorial serif wordmark.</desc>
-<text x="600" y="242" text-anchor="middle" fill="#111111" font-family="Cormorant Garamond, Baskerville, Georgia, serif" font-size="230" font-weight="500" letter-spacing="18">YULR</text>
+<text x="600" y="242" text-anchor="middle" fill="currentColor" font-family="Cormorant Garamond, Baskerville, Georgia, serif" font-size="230" font-weight="500" letter-spacing="18">YULR</text>
 </svg></a>
     <button class="menu-btn" id="menu-open" aria-controls="nav" aria-expanded="false">Menu</button>
     <nav class="nav" id="nav" aria-label="Main">
       <button class="menu-btn nav-close" id="menu-close">Close</button>
       <a href="index.html" class="home-link">Home</a>
       <a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html" aria-current="page">About</a>
+      <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
       <a class="btn" href="contact.html">Start an enquiry</a>
     </nav>
   </div>
@@ -79,9 +81,9 @@
         <p style="margin-bottom:0">James Barnes, YULR</p>
         <svg class="sig" xmlns="http://www.w3.org/2000/svg" width="700" height="520" viewBox="0 0 700 520" role="img" aria-labelledby="sg-title sg-desc">
 <title id="sg-title">YULR Creative stacked signature</title><desc id="sg-desc">YULR, the descriptor Creative, and the brand tagline.</desc>
-<text x="350" y="235" text-anchor="middle" fill="#111111" font-family="Cormorant Garamond, Baskerville, Georgia, serif" font-size="180" font-weight="500" letter-spacing="14">YULR</text>
-<text x="350" y="300" text-anchor="middle" fill="#111111" font-family="Manrope, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="7">CREATIVE</text>
-<text x="350" y="372" text-anchor="middle" fill="#111111" font-family="Manrope, Arial, sans-serif" font-size="22" font-weight="400" letter-spacing="0.5">Creative, without compromise.</text>
+<text x="350" y="235" text-anchor="middle" fill="currentColor" font-family="Cormorant Garamond, Baskerville, Georgia, serif" font-size="180" font-weight="500" letter-spacing="14">YULR</text>
+<text x="350" y="300" text-anchor="middle" fill="currentColor" font-family="Manrope, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="7">CREATIVE</text>
+<text x="350" y="372" text-anchor="middle" fill="currentColor" font-family="Manrope, Arial, sans-serif" font-size="22" font-weight="400" letter-spacing="0.5">Creative, without compromise.</text>
 </svg>
       </div>
     </div>
@@ -114,7 +116,7 @@
       <div class="c-1-6">
         <div class="mark"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="ft-title ft-desc">
 <title id="ft-title">YULR Creative reverse wordmark</title><desc id="ft-desc">YULR in off-white for dark backgrounds.</desc>
-<rect width="1200" height="360" fill="#111111"/>
+<rect width="1200" height="360" fill="none"/>
 <text x="600" y="242" text-anchor="middle" fill="#F4F2ED" font-family="Cormorant Garamond, Baskerville, Georgia, serif" font-size="230" font-weight="500" letter-spacing="18">YULR</text>
 </svg></div>
         <p class="tag">Creative, without compromise.</p>

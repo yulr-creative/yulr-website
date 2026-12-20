@@ -25,6 +25,24 @@
   closeBtn && closeBtn.addEventListener("click", () => setMenu(false));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav && nav.classList.contains("open")) setMenu(false); });
 
+  // Light and dark mode (the choice is remembered on this device)
+  const themeBtn = document.getElementById("theme-btn");
+  const syncThemeBtn = () => {
+    if (!themeBtn) return;
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    themeBtn.setAttribute("aria-pressed", String(dark));
+    const label = dark ? "Light mode" : "Dark mode";
+    themeBtn.setAttribute("aria-label", label);
+    themeBtn.title = label;
+  };
+  syncThemeBtn();
+  themeBtn && themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    syncThemeBtn();
+  });
+
   // Footer year
   const yr = document.getElementById("year");
   if (yr) yr.textContent = String(new Date().getFullYear());
