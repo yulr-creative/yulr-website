@@ -48,9 +48,16 @@
       return ok;
     };
     const services = () => [...form.querySelectorAll('input[name="service"]:checked')].map((i) => i.value);
+    const pkg = () => { const r = form.querySelector('input[name="package"]:checked'); return r ? r.value : ""; };
+    // Preselect a package from the link, e.g. contact.html?package=growth
+    const wanted = new URLSearchParams(location.search).get("package");
+    if (wanted) {
+      const r = form.querySelector('input[name="package"][data-key="' + wanted.toLowerCase().replace(/[^a-z]/g, "") + '"]');
+      if (r) r.checked = true;
+    }
     const validateServices = () => {
       const fs = document.getElementById("f-services");
-      const ok = services().length > 0;
+      const ok = services().length > 0 || pkg() !== "";
       fs.classList.toggle("invalid", !ok);
       return ok;
     };
@@ -59,7 +66,7 @@
       el.addEventListener("blur", () => { if (el.value) validateOne(c); });
       el.addEventListener("input", () => { if (fieldOf(el).classList.contains("invalid")) validateOne(c); });
     });
-    form.querySelectorAll('input[name="service"]').forEach((i) => i.addEventListener("change", () => {
+    form.querySelectorAll('input[name="service"], input[name="package"]').forEach((i) => i.addEventListener("change", () => {
       if (document.getElementById("f-services").classList.contains("invalid")) validateServices();
     }));
 
@@ -80,6 +87,7 @@
         name: document.getElementById("f-name").value.trim(),
         business: document.getElementById("f-business").value.trim(),
         email: document.getElementById("f-email").value.trim(),
+        package: pkg(),
         services: services(),
         details: document.getElementById("f-details").value.trim(),
       };
@@ -100,7 +108,8 @@
         body.append("name", payload.name);
         body.append("business", payload.business);
         body.append("email", payload.email);
-        body.append("services", payload.services.join(", "));
+        body.append("package", payload.package || "None chosen");
+        body.append("services", payload.services.join(", ") || "None chosen");
         body.append("details", payload.details);
         const res = await fetch(FORM_ENDPOINT, {
           method: "POST",
